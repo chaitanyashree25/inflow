@@ -4,7 +4,11 @@ server:
 spring:
   application:
     name: accounts
-
+  datasource:
+    url: jdbc:postgresql://localhost:5432/accounts
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: postgres
 management:
   endpoints:
     web:

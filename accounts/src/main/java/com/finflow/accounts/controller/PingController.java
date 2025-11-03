@@ -1,4 +1,4 @@
-package com.finflow.accounts;
+package com.finflow.accounts.controller;
 
 
 import org.springframework.web.bind.annotation.GetMapping;

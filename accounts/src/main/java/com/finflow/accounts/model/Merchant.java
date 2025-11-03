@@ -1,4 +1,4 @@
-package com.finflow.accounts;
+package com.finflow.accounts.model;
 
 
 import jakarta.persistence.Column;
@@ -21,6 +21,14 @@ public class Merchant {
     private Instant createdAt = Instant.now();
 
     public Merchant() {
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public Merchant(UUID id, String name) {

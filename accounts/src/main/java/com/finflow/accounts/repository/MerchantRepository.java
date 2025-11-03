@@ -1,5 +1,6 @@
-package com.finflow.accounts;
+package com.finflow.accounts.repository;
 
+import com.finflow.accounts.model.Merchant;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.UUID;
