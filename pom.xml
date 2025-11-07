@@ -22,7 +22,6 @@
 
     <modules>
         <!-- microservices will go here -->
-        <module>gateway</module>
         <module>accounts</module>
     </modules>
 </project>

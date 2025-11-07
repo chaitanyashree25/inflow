@@ -1,18 +1,11 @@
 package com.finflow.accounts.service;
 
-import com.finflow.accounts.dto.BalanceDto;
 import com.finflow.accounts.model.Balance;
 import com.finflow.accounts.repository.BalanceRepository;
-import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
-
 
 import java.time.Instant;
-import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
-
 
 @Service
 public class BalanceService {
@@ -23,30 +16,20 @@ public class BalanceService {
         this.balanceRepository = balanceRepository;
     }
 
-    public List<BalanceDto> getBalanceByMerchantId(@PathVariable UUID merchantId) {
-        Optional<Balance> opt = balanceRepository.findById(merchantId);
-        return opt.map(b -> List.of(new BalanceDto(b.getMerchantId(),b.getAmountMinor())))
-                .orElseGet(List::of);
+    public Balance getBalanceByMerchant(UUID merchantId){
+        return balanceRepository.findById(merchantId).orElse(null);
     }
 
-
-
-    @Transactional
-    public Balance saveOrUpdateBalance(Balance balance) throws IllegalAccessException {
-        if(balance == null || balance.getMerchantId() == null){
-            throw new IllegalAccessException("merchant is required");
-        }
-
-        return balanceRepository.findById(balance.getMerchantId())
+    public Balance saveOrUpdateBalance(UUID merchantId, long amountMinor){
+        return balanceRepository.findById(merchantId)
                 .map(existing -> {
-                    existing.setAmountMinor(balance.getAmountMinor());
+                    existing.setAmountMinor(amountMinor);
                     existing.setUpdatedAt(Instant.now());
                     return balanceRepository.save(existing);
                 })
                 .orElseGet(() -> {
-                    balance.setUpdatedAt(Instant.now());
-                    return balanceRepository.save(balance);
+                    Balance newBalance = new Balance(merchantId,amountMinor);
+                    return  balanceRepository.save(newBalance);
                 });
     }
-
 }

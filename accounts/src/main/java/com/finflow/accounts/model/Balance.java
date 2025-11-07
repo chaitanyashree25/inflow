@@ -1,5 +1,6 @@
 package com.finflow.accounts.model;
 
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -16,15 +17,15 @@ public class Balance {
     private UUID merchantId;
     @Column(nullable = false)
     private long amountMinor;
+    @Column(name = "updated_at")
     private Instant updatedAt = Instant.now();
 
     public Balance() {
     }
 
-    public Balance(UUID merchantId, long amountMinor, Instant updatedAt) {
+    public Balance(UUID merchantId, long amountMinor) {
         this.merchantId = merchantId;
         this.amountMinor = amountMinor;
-        this.updatedAt = updatedAt;
     }
 
     public UUID getMerchantId() {
@@ -48,6 +49,6 @@ public class Balance {
     }
 
     public void setUpdatedAt(Instant updatedAt) {
-        this.updatedAt = Instant.now();
+        this.updatedAt = updatedAt;
     }
 }
